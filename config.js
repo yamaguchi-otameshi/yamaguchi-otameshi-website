@@ -12,7 +12,7 @@
       // 公開GoogleカレンダーのID（例: xxxx@group.calendar.google.com）
       id: "06bbd43d8dcd0e90d41c0be70d55c1960aa5966fb4ae77640b96f34c1bab4dbf@group.calendar.google.com",
       // Google Calendar APIのキー。公開されるので、必ずサイトのURLだけに制限する（READMEを参照）
-      apiKey: null,
+      apiKey: AIzaSyBxQkdPaaZUhUjGVoO8LLr-xy3GsOnxj1w,
       // タイトルがこの言葉で始まり、時刻が入っている予定を「オープン」とみなす
       openTitlePrefix: "オープン",
     },
