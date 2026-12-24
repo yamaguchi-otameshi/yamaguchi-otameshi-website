@@ -31,6 +31,17 @@ test("オープンの予定がなければ、次は未定になる", () => {
   assert.deepEqual(S.statusAt([], at("2026-12-26T14:00:00")), { current: null, next: null });
 });
 
+test("これからの開所は、いま開いている回から順に出し、時刻は予定ごとに違ってよい", () => {
+  const open = (start, end) => ({ title: "オープン", start: at(start), end: at(end), allDay: false, isOpen: true });
+  const winter = open("2026-12-25T09:00:00", "2026-12-25T12:00:00");
+  const usual = open("2027-01-08T16:00:00", "2027-01-08T18:00:00");
+  const workshop = { ...open("2026-12-26T09:00:00", "2026-12-26T12:00:00"), isOpen: false };
+  const events = [usual, workshop, winter];
+  assert.deepEqual(S.upcomingOpenings(events, at("2026-12-25T10:00:00"), 3), [winter, usual]);
+  assert.deepEqual(S.upcomingOpenings(events, at("2026-12-25T12:00:00"), 3), [usual]);
+  assert.deepEqual(S.upcomingOpenings(events, at("2026-12-24T00:00:00"), 1), [winter]);
+});
+
 test("Googleの予定は、時刻つきで決めた言葉から始まるものだけをオープンとする", () => {
   const parse = (item) => S.parseGoogleEvent(item, "オープン");
   const timed = { start: { dateTime: "2026-12-26T04:00:00Z" }, end: { dateTime: "2026-12-26T17:00:00+09:00" } };
