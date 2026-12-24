@@ -98,6 +98,13 @@
     };
   }
 
+  // これからの開所。いま開いている回も含む
+  const upcomingOpenings = (events, now, count) =>
+    events
+      .filter((e) => e.isOpen && e.end > now)
+      .sort((a, b) => a.start - b.start)
+      .slice(0, count);
+
   const eventsOnDay = (events, dayStart) =>
     events.filter((e) => e.start < dayStart + DAY && e.end > dayStart);
 
@@ -119,6 +126,7 @@
     parseGoogleEvent,
     fetchGoogleEvents,
     statusAt,
+    upcomingOpenings,
     eventsOnDay,
     monthWeeks,
   };

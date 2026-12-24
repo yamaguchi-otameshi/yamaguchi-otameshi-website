@@ -26,7 +26,6 @@
   show($("address"), config.address);
   show($("founded"), config.founded);
   show($("info-address"), config.address);
-  show($("hours"), config.hoursText);
 
   // ---- お問い合わせ（Googleフォームを埋め込む） ----
   const mail = el("a", "", config.email);
@@ -73,6 +72,15 @@
     if ($("status-detail").textContent !== detail) $("status-detail").textContent = detail;
   }
 
+  // 基本情報の開所時間。時期によって変わるので、予定からこれからの3回分を出す
+  function renderHours() {
+    const openings = events ? S.upcomingOpenings(events, now(), 3) : [];
+    $("hours-note").hidden = !openings.length;
+    $("hours").replaceChildren(
+      ...openings.map((e) => el("li", "", `${S.formatDay(e.start)} ${timeText(e)}`))
+    );
+  }
+
   const timeText = (e) => (e.allDay ? "終日" : `${S.jst(e.start).time}〜${S.jst(e.end).time}`);
 
   function renderMonth() {
@@ -104,7 +112,9 @@
         }
         for (const e of S.eventsOnDay(events ?? [], day)) {
           const kind = e.isOpen ? "open" : "event";
-          cell.append(el("span", `chip ${kind}`, el("span", "chip-text", e.title)));
+          const text = el("span", "chip-text", el("span", "", e.title));
+          if (!e.allDay) text.append(" ", el("span", "chip-time", timeText(e)));
+          cell.append(el("span", `chip ${kind}`, text));
           list.push(
             el("li", kind, el("span", "list-day", S.formatDay(day)), el("span", "", `${timeText(e)} ${e.title}`))
           );
@@ -154,6 +164,7 @@
       failed = true;
     }
     renderStatus();
+    renderHours();
     renderMonth();
   }
 
