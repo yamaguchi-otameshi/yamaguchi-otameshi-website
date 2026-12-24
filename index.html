@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山口おためし研究所</title>
+<meta name="description" content="一生初心者 つくりながらかんがえる。山口おためし研究所のウェブサイトです。">
+<link rel="canonical" href="https://otameshi.xyz/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap site-header">
+  <a class="brand" href="#top">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 6h10M17 6v10L8 31a3 3 0 0 0 2.6 4.5h18.8A3 3 0 0 0 32 31l-9-15V6" fill="none" stroke="#2A2723" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 25h16" stroke="#1F5F5B" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span><b>山口おためし研究所</b><small lang="en">Yamaguchi Otameshi Research Institute</small></span>
+  </a>
+  <nav aria-label="メインメニュー">
+    <a href="#about">研究所について</a>
+    <a href="#schedule">予定</a>
+    <a class="nav-contact" href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <a id="status" class="status" href="#schedule" data-state="unknown">
+    <span class="status-main" role="status"><span class="dot" aria-hidden="true"></span><span id="status-label"></span></span>
+    <span id="status-detail" class="status-detail"></span>
+    <span class="status-more">予定を見る →</span>
+  </a>
+  <noscript><p>予定や連絡先の表示にはJavaScriptが必要です。</p></noscript>
+</div>
+
+<main>
+<section id="top" class="wrap hero">
+  <div class="hero-text">
+    <p class="tape">一生初心者</p>
+    <h1>つくりながら<br>かんがえる</h1>
+    <p id="intro" class="lead"></p>
+    <div class="buttons">
+      <a class="button primary" href="#about">研究所について</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="images/hero.jpg" width="1280" height="960" alt="軍手をして自転車の前輪を整備する研究員">
+  </div>
+</section>
+
+<section id="slogan" class="slogan">
+  <div class="wrap">
+    <h2>2026年度のスローガン</h2>
+    <p><span>とんとん</span><span>こんとん</span><span>こんとことん</span></p>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap columns">
+    <div class="col-head">
+      <p class="eyebrow" lang="en">ABOUT</p>
+      <h2>研究所について</h2>
+    </div>
+    <div class="col-main">
+      <p id="philosophy" class="lead"></p>
+      <div class="pillars">
+        <div><p class="number">01</p><h3>つくる</h3><p>とりあえずつくります</p></div>
+        <div><p class="number">02</p><h3>かんがえる</h3><p>わかったことをわかります</p></div>
+        <div><p class="number">03</p><h3>ひらく</h3><p>つくったもの、わかったことを知らしめます</p></div>
+      </div>
+      <h3 class="info-title">基本情報</h3>
+      <dl class="info">
+        <div><dt>名称</dt><dd>山口おためし研究所<br><span lang="en">Yamaguchi Otameshi Research Institute</span></dd></div>
+        <div><dt>設立</dt><dd id="founded"></dd></div>
+        <div><dt>所在地</dt><dd id="info-address"></dd></div>
+        <div><dt>開所時間</dt><dd><span id="hours"></span><br>変わることがあるので、<a href="#schedule">研究所の予定</a>をご確認ください。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="band schedule">
+  <div class="wrap columns">
+    <div class="col-head">
+      <p class="eyebrow" lang="en">SCHEDULE</p>
+      <h2>研究所の予定</h2>
+      <p>開所日は、Googleカレンダーで公開しています。</p>
+      <div id="calendar-links" class="calendar-links" hidden>
+        <a id="calendar-add" class="button primary" target="_blank" rel="noopener">Googleカレンダーに追加</a>
+        <a id="calendar-open" target="_blank" rel="noopener">カレンダーを大きく開く →</a>
+      </div>
+      <div class="legend">
+        <b>凡例</b>
+        <span class="open">オープン日</span>
+      </div>
+    </div>
+    <div class="calendar">
+      <div class="calendar-head">
+        <button id="prev-month" type="button" aria-label="前の月"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <h3 id="month-title" aria-live="polite"></h3>
+        <button id="next-month" type="button" aria-label="次の月"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <table aria-labelledby="month-title">
+        <thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
+        <tbody id="month-body"></tbody>
+      </table>
+      <ul id="month-list" class="month-list"></ul>
+      <p id="month-note" class="month-note" hidden></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap section columns">
+  <div class="col-head">
+    <p class="eyebrow" lang="en">CONTACT</p>
+    <h2>お問い合わせ</h2>
+    <p>活動へのご参加、取材など、お気軽にご連絡ください。</p>
+    <dl class="contact-info">
+      <div><dt>メール</dt><dd id="email"></dd></div>
+      <div><dt>所在地</dt><dd id="address"></dd></div>
+    </dl>
+  </div>
+  <div class="contact-form">
+    <iframe id="contact-frame" title="お問い合わせフォーム" loading="lazy"></iframe>
+    <p class="form-note">表示されないときは、<a id="contact-link" target="_blank" rel="noopener">フォームを別のタブで開いてください</a>。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><b>山口おためし研究所</b><span lang="en">© Yamaguchi Otameshi Research Institute</span></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="schedule.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
