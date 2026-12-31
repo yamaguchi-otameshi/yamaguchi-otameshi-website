@@ -161,11 +161,30 @@ nav .nav-contact, nav .nav-contact:hover { background: var(--ink); color: #fff; 
 .month-list { display: none; }
 .month-note { padding: 10px 16px; border-top: 2px dashed #A89A82; background: var(--paper); font-size: 13px; color: var(--ink-faint); text-align: center; }
 
+/* 研究員の募集 */
+.recruit { border-top: 0; }
+.recruit-main { flex: 2 1 520px; min-width: 0; }
+.bench {
+  position: relative;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle, #D6C7A9 1.8px, transparent 2.2px) 0 0 / 18px 18px,
+    var(--ground);
+  overflow: hidden;
+}
+.bench svg { display: block; width: 100%; height: auto; }
+.bench svg * { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bench p { position: absolute; top: 16px; left: 18px; padding: 2px 14px; background: var(--yellow); transform: rotate(-2deg); font-size: 18px; color: var(--ink); }
+.calls { margin: 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; font-size: 17px; font-weight: 700; }
+.calls li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.calls li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: .55em; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); }
+
 /* 道具の募集 */
 .donate { border-top: 0; }
 .donate-main { flex: 2 1 520px; min-width: 0; }
 .donate-main > :first-child { margin: 0 0 16px; }
-.toolwall p, .steps p { text-wrap: pretty; }
+.toolwall p, .steps p, .recruit dd { text-wrap: pretty; }
 /* 工房の道具掛けに見立てた一覧 */
 .toolwall {
   display: grid;
@@ -216,6 +235,9 @@ footer b { font-family: var(--maru); font-weight: 900; font-size: 17px; color: #
   .status-more { display: none; }
   .hero { padding-block: 36px 64px; }
   .info-title { font-size: 20px; }
+  .nav-about { display: none; }
+  .bench p { top: 10px; left: 12px; padding-inline: 10px; font-size: 14px; }
+  .calls { font-size: 15px; }
   .toolwall { grid-template-columns: 1fr; }
   .toolwall p { border-top: 0; }
   .toolwall li + li { border-top: 2px solid var(--ink); }
