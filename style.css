@@ -137,7 +137,7 @@ nav .nav-contact, nav .nav-contact:hover { background: var(--ink); color: #fff; 
 .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
 .legend .open::before { background: var(--accent); }
 .legend .event::before { background: var(--yellow); }
-.calendar { flex: 3 1 600px; min-width: 0; background: #fff; border: 2px solid var(--ink); border-radius: 24px; overflow: hidden; }
+.calendar { flex: 2 1 520px; min-width: 0; background: #fff; border: 2px solid var(--ink); border-radius: 24px; overflow: hidden; }
 .calendar-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 2px solid var(--ink); }
 .calendar-head h3 { font-family: var(--maru); font-weight: 900; font-size: 22px; line-height: 1.4; }
 .calendar-head button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--field); border-radius: 50%; background: var(--paper); cursor: pointer; }
@@ -161,6 +161,38 @@ nav .nav-contact, nav .nav-contact:hover { background: var(--ink); color: #fff; 
 .month-list { display: none; }
 .month-note { padding: 10px 16px; border-top: 2px dashed #A89A82; background: var(--paper); font-size: 13px; color: var(--ink-faint); text-align: center; }
 
+/* 道具の募集 */
+.donate { border-top: 0; }
+.donate-main { flex: 2 1 520px; min-width: 0; }
+.donate-main > :first-child { margin: 0 0 16px; }
+.toolwall p, .steps p { text-wrap: pretty; }
+/* 工房の道具掛けに見立てた一覧 */
+.toolwall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle, #D6C7A9 1.8px, transparent 2.2px) 0 0 / 18px 18px,
+    var(--ground);
+  overflow: hidden;
+  list-style: none;
+}
+.toolwall li { display: flex; flex-direction: column; min-width: 0; font-size: 14px; color: var(--ink-soft); }
+.toolwall svg { display: block; width: 100%; height: auto; padding: 20px 12px 32px; }
+.toolwall svg * { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.toolwall svg .light { stroke: #fff; }
+.toolwall h4 { position: relative; align-self: flex-start; margin: -16px 0 0 18px; padding: 2px 14px; background: var(--yellow); transform: rotate(-2deg); font-size: 18px; color: var(--ink); }
+.toolwall p { flex: 1; margin-top: -16px; padding: 28px 14px 20px 18px; background: #fff; border-top: 2px solid var(--ink); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; padding: 20px 0 0; border-top: 2px solid var(--ink); list-style: none; counter-reset: step; font-size: 15px; }
+.steps li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; align-content: start; counter-increment: step; }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--maru); font-weight: 900; font-size: 24px; line-height: 1.4; color: var(--accent); }
+.steps b { font-size: 17px; }
+.steps p { grid-column: 1 / -1; color: var(--ink-soft); }
+.donate-action { display: block; width: fit-content; margin: 36px auto 0; }
+
 /* お問い合わせ */
 .contact-info { margin-top: 16px; font-size: 14px; }
 .contact-info div { display: flex; gap: 1em; }
@@ -179,9 +211,16 @@ footer b { font-family: var(--maru); font-weight: 900; font-size: 17px; color: #
   .columns { gap: 28px; }
   .columns > *, .hero > * { flex-basis: 100%; }
   .site-header { padding-block: 16px; gap: 8px; }
-  nav { gap: 0 18px; font-size: 14px; }
+  nav { gap: 0 10px; font-size: 13px; }
+  nav .nav-contact, nav .nav-contact:hover { padding-inline: 12px; }
   .status-more { display: none; }
   .hero { padding-block: 36px 64px; }
+  .info-title { font-size: 20px; }
+  .toolwall { grid-template-columns: 1fr; }
+  .toolwall p { border-top: 0; }
+  .toolwall li + li { border-top: 2px solid var(--ink); }
+  .toolwall svg { height: 220px; padding-block: 16px 28px; }
+  .steps { grid-template-columns: 1fr; gap: 18px; }
   .calendar-head { padding: 12px 16px; }
   /* マスには印だけを置き、内容は下の一覧で読む */
   .calendar td { height: 52px; padding: 4px 2px; text-align: center; }
